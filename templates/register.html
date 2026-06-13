@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Register Student{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">📝 Register New Student</h1>
+    <p class="page-subtitle">Capture a clear face photo to enroll a student into the system</p>
+</div>
+
+<div class="register-grid">
+
+    <!-- ============================================================
+         Left Column: Webcam Preview & Capture
+         ============================================================ -->
+    <div class="glass-card register-camera-card">
+        <h2 class="card-title">📷 Camera Feed</h2>
+
+        <!-- Live webcam preview -->
+        <div class="video-wrapper">
+            <video id="webcamFeed" autoplay playsinline muted></video>
+            <div class="video-overlay" id="videoOverlay">
+                <span class="video-overlay-text">Initializing camera…</span>
+            </div>
+            <!-- Scanning animation overlay -->
+            <div class="scan-line" id="scanLine"></div>
+        </div>
+
+        <!-- Hidden canvas for frame capture -->
+        <canvas id="captureCanvas" style="display:none;"></canvas>
+
+        <!-- Capture button -->
+        <button id="captureBtn" class="btn btn-primary btn-block" disabled>
+            <span class="btn-icon">📸</span> Capture Face
+        </button>
+
+        <p class="hint-text">Position the face clearly within the frame, then capture.</p>
+    </div>
+
+    <!-- ============================================================
+         Right Column: Form & Preview
+         ============================================================ -->
+    <div class="glass-card register-form-card">
+        <h2 class="card-title">🎓 Student Details</h2>
+
+        <!-- Student Name Input -->
+        <div class="form-group">
+            <label for="studentName" class="form-label">Student Name</label>
+            <input
+                type="text"
+                id="studentName"
+                class="form-input"
+                placeholder="e.g. John Doe"
+                autocomplete="off"
+                required
+            >
+        </div>
+
+        <!-- Captured Image Preview -->
+        <div class="form-group">
+            <label class="form-label">Captured Photo</label>
+            <div class="preview-box" id="previewBox">
+                <img id="previewImage" src="" alt="Captured face preview">
+                <div class="preview-placeholder" id="previewPlaceholder">
+                    <span class="preview-placeholder-icon">🖼️</span>
+                    <span>No photo captured yet</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register button -->
+        <button id="registerBtn" class="btn btn-accent btn-block" disabled>
+            <span class="btn-icon">✅</span> Register Student
+        </button>
+
+        <!-- Status / feedback message area -->
+        <div id="registerStatus" class="status-message" style="display:none;"></div>
+    </div>
+</div>
+{% endblock %}

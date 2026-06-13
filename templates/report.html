@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Attendance Report{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">📊 Attendance Report</h1>
+    <p class="page-subtitle">View and export daily attendance records</p>
+</div>
+
+<!-- ============================================================
+     Controls: Date Filter & Export
+     ============================================================ -->
+<div class="glass-card report-controls">
+    <div class="controls-row">
+        <div class="form-group inline-group">
+            <label for="dateFilter" class="form-label">📅 Select Date</label>
+            <input type="date" id="dateFilter" class="form-input date-input">
+        </div>
+        <div class="form-group inline-group">
+            <label for="subjectFilter" class="form-label">Subject</label>
+            <select id="subjectFilter" class="form-input select-input">
+                <option value="">All Subjects</option>
+            </select>
+        </div>
+        <div class="form-group inline-group">
+            <label for="branchFilter" class="form-label">Branch</label>
+            <select id="branchFilter" class="form-input select-input">
+                <option value="">All Branches</option>
+            </select>
+        </div>
+        <a href="/export_csv" class="btn btn-accent" id="exportBtn">
+            <span class="btn-icon">📥</span> Export CSV
+        </a>
+    </div>
+</div>
+
+<!-- ============================================================
+     Summary Stats Cards
+     ============================================================ -->
+<div class="stats-grid">
+    <div class="glass-card stat-card">
+        <div class="stat-icon">👥</div>
+        <div class="stat-value" id="statTotal">0</div>
+        <div class="stat-label">Total Students</div>
+    </div>
+    <div class="glass-card stat-card stat-present">
+        <div class="stat-icon">✅</div>
+        <div class="stat-value" id="statPresent">0</div>
+        <div class="stat-label">Present</div>
+    </div>
+    <div class="glass-card stat-card stat-absent">
+        <div class="stat-icon">❌</div>
+        <div class="stat-value" id="statAbsent">0</div>
+        <div class="stat-label">Absent</div>
+    </div>
+</div>
+
+<!-- ============================================================
+     Attendance Table
+     ============================================================ -->
+<div class="glass-card report-table-card">
+    <h2 class="card-title">📋 Records</h2>
+
+    <!-- Loading spinner (shown while fetching) -->
+    <div class="loading-spinner" id="tableSpinner" style="display:none;">
+        <div class="spinner"></div>
+        <span>Loading records…</span>
+    </div>
+
+    <!-- Empty state -->
+    <div class="table-empty" id="tableEmpty" style="display:none;">
+        <span class="table-empty-icon">📭</span>
+        <p>No attendance records found for this date.</p>
+    </div>
+
+    <!-- Data table -->
+    <div class="table-wrapper" id="tableWrapper">
+        <table class="data-table" id="reportTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Subject</th>
+                    <th>Branch</th>
+                    <th>Section</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="reportBody">
+                <!-- Rows populated via JS -->
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

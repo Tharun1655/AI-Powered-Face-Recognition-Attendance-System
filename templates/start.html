@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}Live Attendance{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">📷 Live Attendance</h1>
+    <p class="page-subtitle">Face recognition is running — students are detected automatically</p>
+</div>
+
+<div class="attendance-grid">
+
+    <!-- ============================================================
+         Main Panel: Live Video Feed
+         ============================================================ -->
+    <div class="glass-card attendance-feed-card">
+        <div class="card-header-row">
+            <h2 class="card-title">🎥 Live Camera Feed</h2>
+            <!-- Session status indicator -->
+            <div class="status-indicator" id="sessionStatus">
+                <span class="status-dot status-active" id="statusDot"></span>
+                <span class="status-label" id="statusLabel">Class In Session</span>
+            </div>
+        </div>
+
+        <!-- Class Information (required before starting) -->
+        <div class="class-info-form" id="classInfoForm">
+            <h3 class="form-section-title">Class Details</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="subjectName" class="form-label">Subject</label>
+                    <input type="text" id="subjectName" class="form-input" placeholder="e.g. Data Structures" required>
+                </div>
+            </div>
+            <div class="form-row two-col">
+                <div class="form-group">
+                    <label for="branchName" class="form-label">Branch</label>
+                    <input type="text" id="branchName" class="form-input" placeholder="e.g. 3rd Year CSE" required>
+                </div>
+                <div class="form-group">
+                    <label for="sectionName" class="form-label">Section</label>
+                    <input type="text" id="sectionName" class="form-input" placeholder="e.g. G" required>
+                </div>
+            </div>
+        </div>
+
+        <!-- Start Session button (shown when no session active) -->
+        <button id="startSessionBtn" class="btn btn-primary btn-block">
+            <span class="btn-icon">▶️</span> Start Session
+        </button>
+
+        <!-- MJPEG stream from Flask (hidden until session starts) -->
+        <div class="feed-wrapper">
+            <img src="" alt="Live attendance camera feed" class="live-feed" id="liveFeed" style="display:none;">
+        </div>
+
+        <!-- End Class button (hidden until session starts) -->
+        <button id="endClassBtn" class="btn btn-danger btn-block" style="display:none;">
+            <span class="btn-icon">🛑</span> End Class
+        </button>
+    </div>
+
+    <!-- ============================================================
+         Sidebar: Detected Students & Info
+         ============================================================ -->
+    <div class="attendance-sidebar">
+
+        <!-- Date & Clock Card -->
+        <div class="glass-card info-card">
+            <div class="info-row">
+                <span class="info-icon">📅</span>
+                <div>
+                    <span class="info-label">Date</span>
+                    <span class="info-value" id="currentDate">—</span>
+                </div>
+            </div>
+            <div class="info-row">
+                <span class="info-icon">🕐</span>
+                <div>
+                    <span class="info-label">Time</span>
+                    <span class="info-value live-clock" id="currentTime">—</span>
+                </div>
+            </div>
+            <div class="info-row">
+                <span class="info-icon">👥</span>
+                <div>
+                    <span class="info-label">Detected</span>
+                    <span class="info-value" id="detectedCount">0</span>
+                </div>
+            </div>
+            <div class="info-row session-info" id="sessionSubjectRow" style="display:none;">
+                <span class="info-icon">📚</span>
+                <div>
+                    <span class="info-label">Subject</span>
+                    <span class="info-value" id="sessionSubject">—</span>
+                </div>
+            </div>
+            <div class="info-row session-info" id="sessionBranchRow" style="display:none;">
+                <span class="info-icon">🏫</span>
+                <div>
+                    <span class="info-label">Branch</span>
+                    <span class="info-value" id="sessionBranch">—</span>
+                </div>
+            </div>
+            <div class="info-row session-info" id="sessionSectionRow" style="display:none;">
+                <span class="info-icon">🔤</span>
+                <div>
+                    <span class="info-label">Section</span>
+                    <span class="info-value" id="sessionSection">—</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detected Students List -->
+        <div class="glass-card detected-card">
+            <h3 class="card-title">✅ Detected Students</h3>
+            <ul class="detected-list" id="detectedList">
+                <!-- Populated dynamically via JS -->
+                <li class="detected-empty" id="detectedEmpty">
+                    <span class="detected-empty-icon">👀</span>
+                    <span>Waiting for detections…</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

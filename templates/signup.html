@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Sign Up{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">✨ Create Account</h1>
+    <p class="page-subtitle">Register as a subject teacher</p>
+</div>
+
+<div class="glass-card auth-card">
+    <h2 class="auth-title">Create Account</h2>
+    <p class="auth-subtitle">Register as a subject teacher</p>
+
+    <form class="auth-form" onsubmit="return false;">
+        <div class="form-group">
+            <label for="signupName" class="form-label">Full Name</label>
+            <input type="text" id="signupName" class="form-input" placeholder="Dr. John Doe" required>
+        </div>
+        <div class="form-group">
+            <label for="signupEmail" class="form-label">Email</label>
+            <input type="email" id="signupEmail" class="form-input" placeholder="teacher@example.com" required>
+        </div>
+        <div class="form-group">
+            <label for="signupPassword" class="form-label">Password</label>
+            <input type="password" id="signupPassword" class="form-input" placeholder="Create password" required>
+        </div>
+        <div class="form-group">
+            <label for="signupConfirm" class="form-label">Confirm Password</label>
+            <input type="password" id="signupConfirm" class="form-input" placeholder="Confirm password" required>
+        </div>
+        <button type="submit" id="signupBtn" class="btn btn-primary btn-block">Create Account</button>
+    </form>
+
+    <div id="authStatus" class="status-message" style="display:none;"></div>
+
+    <p class="auth-link">Already have an account? <a href="/login">Sign in</a></p>
+</div>
+{% endblock %}

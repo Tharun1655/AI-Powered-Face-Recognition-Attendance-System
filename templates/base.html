@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}FaceTrack{% endblock %} — AI Attendance</title>
+
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% block head %}{% endblock %}
+</head>
+<body>
+
+    <!-- ============================================================
+         Animated Gradient Background (rendered behind everything)
+         ============================================================ -->
+    <div class="bg-gradient" aria-hidden="true"></div>
+
+    <!-- ============================================================
+         Navigation Bar
+         ============================================================ -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Brand / Logo -->
+            <a href="/" class="nav-brand">
+                <span class="nav-logo">🎓</span>
+                <span class="nav-title">FaceTrack</span>
+            </a>
+
+            {% if session.get('teacher_email') %}
+            <!-- Mobile menu toggle -->
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span class="hamburger"></span>
+            </button>
+
+            <!-- Navigation Links -->
+            <ul class="nav-links" id="navLinks">
+                <li>
+                    <a href="/register" class="nav-link {% if request.path == '/register' %}active{% endif %}">
+                        <span class="nav-icon">📝</span> Register
+                    </a>
+                </li>
+                <li>
+                    <a href="/start" class="nav-link {% if request.path == '/start' %}active{% endif %}">
+                        <span class="nav-icon">📷</span> Start Attendance
+                    </a>
+                </li>
+                <li>
+                    <a href="/report" class="nav-link {% if request.path == '/report' %}active{% endif %}">
+                        <span class="nav-icon">📊</span> Report
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-user">
+                <span class="nav-user-name">{{ session.get('teacher_name', 'Teacher') }}</span>
+                <a href="/logout" class="btn btn-sm btn-outline">Logout</a>
+            </div>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- ============================================================
+         Flash Messages (slide-in from top)
+         ============================================================ -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-container">
+                {% for category, message in messages %}
+                    <div class="flash-message flash-{{ category }}" role="alert">
+                        <span class="flash-icon">
+                            {% if category == 'success' %}✅
+                            {% elif category == 'error' or category == 'danger' %}❌
+                            {% elif category == 'warning' %}⚠️
+                            {% else %}ℹ️{% endif %}
+                        </span>
+                        <span class="flash-text">{{ message }}</span>
+                        <button class="flash-close" onclick="this.parentElement.remove()" aria-label="Close">&times;</button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- ============================================================
+         Main Content Area
+         ============================================================ -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- ============================================================
+         Footer
+         ============================================================ -->
+    <footer class="footer">
+        <p>&copy; 2026 FaceTrack &mdash; AI-Powered Attendance System</p>
+    </footer>
+
+    <!-- Main JavaScript -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
